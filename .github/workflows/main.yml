@@ -27,15 +27,12 @@ jobs:
           java-version: '17'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v।
-        
-        background:
+        uses: gradle/actions/setup-gradle@v4
 
-                - name: Fix debug signing
-          run: |
-            sed -i '/signingConfig = signingConfigs
-            .getByName("debugConfig")/d'
-            project/app/build.gradle.kts
+      - name: Fix debug signing
+        run: |
+          sed -i '/signingConfig = signingConfigs.getByName("debugConfig")/d' project/app/build.gradle.kts
+
       - name: Build APK
         run: |
           gradle -p project assembleDebug
