@@ -4,8 +4,13 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - '- 'redline-3d (1).zip'
+      - 'redline-3d (1).zip'
       - '.github/workflows/main.yml'
+ 
+
+    
+      
+      
 
 jobs:
   build:
